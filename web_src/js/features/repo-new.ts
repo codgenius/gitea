@@ -74,6 +74,15 @@ export function initRepoNew() {
 
   const inputRepoName = form.querySelector<HTMLInputElement>('input[name="repo_name"]')!;
   const inputPrivate = form.querySelector<HTMLInputElement>('input[name="private"]')!;
+  const visibilityControl = form.querySelector<HTMLInputElement>('[data-repo-visibility-control]')!;
+  const visibilityStatus = form.querySelector<HTMLElement>('[data-repo-visibility-status]')!;
+  const updateVisibilityStatus = () => {
+    visibilityStatus.textContent = visibilityControl.checked ?
+      visibilityStatus.getAttribute('data-private-text')! :
+      visibilityStatus.getAttribute('data-public-text')!;
+  };
+  visibilityControl.addEventListener('change', updateVisibilityStatus);
+  updateVisibilityStatus();
   const updateUiRepoName = () => {
     const helps = form.querySelectorAll(`.help[data-help-for-repo-name]`);
     hideElem(helps);
