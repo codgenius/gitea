@@ -45,7 +45,7 @@
 
 				<div class="inline field">
 					<label>{{ctx.Locale.Tr "repo.visibility"}}</label>
-					<div class="ui checkbox">
+					<div class="ui checkbox" data-repo-visibility-control>
 						{{if .IsForcedPrivate}}
 							<input name="private" type="checkbox" checked disabled>
 							<label>{{ctx.Locale.Tr "repo.visibility_helper_forced"}}</label>
@@ -54,6 +54,9 @@
 							<label>{{ctx.Locale.Tr "repo.visibility_helper"}}</label>
 						{{end}}
 					</div>
+					<span class="ui basic label" data-repo-visibility-status data-public-text="{{ctx.Locale.Tr "repo.visibility_status.public"}}" data-private-text="{{ctx.Locale.Tr "repo.visibility_status.private"}}">
+						{{if .private}}{{ctx.Locale.Tr "repo.visibility_status.private"}}{{else}}{{ctx.Locale.Tr "repo.visibility_status.public"}}{{end}}
+					</span>
 					<span class="help">{{ctx.Locale.Tr "repo.visibility_description"}}</span>
 				</div>
 				<div class="inline field {{if .Err_Description}}error{{end}}">
